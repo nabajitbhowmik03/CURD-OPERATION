@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        table,
+        tr,
+        td{
+            border: 2px solid black;
+        }
+        a{
+           color: black;
+           text-decoration: none;
+           font-size: larger;
+        }
+    </style>
+</head>
+<body>
+    <table>
+        <tr><td><b>
+            <a href="user/new">Add a new user</a>
+        </b></td></tr>
+        <tr>
+            <td><b>ID</b></td>
+            <td><b>USERNAME</b></td>
+            <td><b>EMAIL</b></td>
+            <td><b>Edit</b></td>
+            <td><b>Delete</b></td>
+        </tr>
+
+        <% for(user of users){ %>
+        <tr>
+            <td><%= user.ID %></td>
+            <td><%= user.USERNAME %></td>
+            <td><%= user.EMAIL %></td>
+            <td>
+               <form method="get" action="/user/<%= user.ID %>/edit">
+                <button>Edit Username</button>
+                </form> 
+            </td>
+            <td>
+                <form method="get" action="/user/<%= user.ID %>/delete">
+                <button>DELETE</button>
+                </form>
+            </td>
+        </tr>
+        <% } %>
+    </table>
+</body>
+</html>
+
+
+

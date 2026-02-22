@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>edit name</title>
+</head>
+<body>
+    <h1>Edit here...</h1>
+    <h3>User id : <%= user.ID %></h3>
+    <h3>User mail id is : <%= user.EMAIL %></h3>
+    <form method="post" action="/user/<%=user.ID%>?_method=PATCH">
+        <textarea name="username" rows="5"><%= user.USERNAME %></textarea>
+        <input type="password" name="password" placeholder="enter password: ">
+        <button>Submit</button>
+    </form>
+</body>
+</html>
